@@ -1,0 +1,468 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Vault: Milestone Saver – Save Up, Unlock Every Tier</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      background: #ffffff;
+      color: #333333;
+      line-height: 1.6;
+    }
+
+    /* Dark mode support */
+    @media (prefers-color-scheme: dark) {
+      body {
+        background: #000000;
+        color: #f5f5f5;
+      }
+      .container {
+        background: #000000;
+      }
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* Header / Navigation */
+    header {
+      padding: 24px 0;
+      border-bottom: 1px solid #e5e5e5;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      header {
+        border-bottom-color: #333333;
+      }
+    }
+
+    header h1 {
+      font-size: 24px;
+      font-weight: 600;
+      letter-spacing: -0.5px;
+    }
+
+    /* Hero Section */
+    .hero {
+      padding: 80px 0;
+      text-align: center;
+    }
+
+    .hero h1 {
+      font-size: 48px;
+      font-weight: 700;
+      margin-bottom: 16px;
+      letter-spacing: -1px;
+    }
+
+    .hero .subtitle {
+      font-size: 24px;
+      font-weight: 500;
+      color: #666666;
+      margin-bottom: 24px;
+      letter-spacing: -0.5px;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      .hero .subtitle {
+        color: #999999;
+      }
+    }
+
+    .hero .tagline {
+      font-size: 18px;
+      color: #666666;
+      margin-bottom: 40px;
+      max-width: 600px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      .hero .tagline {
+        color: #999999;
+      }
+    }
+
+    /* CTA Button */
+    .cta-button {
+      display: inline-block;
+      padding: 12px 32px;
+      background: #007AFF;
+      color: #ffffff;
+      text-decoration: none;
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: 16px;
+      transition: background 0.3s ease;
+    }
+
+    .cta-button:hover {
+      background: #0051d5;
+    }
+
+    /* Features Grid */
+    .features {
+      padding: 80px 0;
+    }
+
+    .features h2 {
+      font-size: 32px;
+      font-weight: 700;
+      text-align: center;
+      margin-bottom: 60px;
+      letter-spacing: -1px;
+    }
+
+    .feature-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 40px;
+      margin-bottom: 60px;
+    }
+
+    .feature-item {
+      text-align: center;
+    }
+
+    .feature-icon {
+      font-size: 48px;
+      margin-bottom: 20px;
+      height: 60px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .feature-icon svg {
+      width: 48px;
+      height: 48px;
+      stroke: #007AFF;
+      fill: none;
+      stroke-width: 1.5;
+    }
+
+    .feature-item h3 {
+      font-size: 18px;
+      font-weight: 600;
+      margin-bottom: 12px;
+    }
+
+    .feature-item p {
+      font-size: 15px;
+      color: #666666;
+      line-height: 1.5;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      .feature-item p {
+        color: #999999;
+      }
+    }
+
+    /* Pricing Section */
+    .pricing {
+      padding: 80px 0;
+      background: #f9f9f9;
+      margin: 0 -20px;
+      padding: 80px 20px;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      .pricing {
+        background: #111111;
+      }
+    }
+
+    .pricing h2 {
+      font-size: 32px;
+      font-weight: 700;
+      text-align: center;
+      margin-bottom: 60px;
+      letter-spacing: -1px;
+    }
+
+    .pricing-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 32px;
+      max-width: 800px;
+      margin: 0 auto;
+    }
+
+    .pricing-card {
+      background: #ffffff;
+      border: 1px solid #e5e5e5;
+      border-radius: 12px;
+      padding: 40px 32px;
+      text-align: center;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      .pricing-card {
+        background: #1a1a1a;
+        border-color: #333333;
+      }
+    }
+
+    .pricing-card h3 {
+      font-size: 20px;
+      font-weight: 600;
+      margin-bottom: 8px;
+    }
+
+    .pricing-card .price {
+      font-size: 28px;
+      font-weight: 700;
+      color: #007AFF;
+      margin-bottom: 24px;
+    }
+
+    .pricing-card ul {
+      list-style: none;
+      margin-bottom: 32px;
+      text-align: left;
+    }
+
+    .pricing-card li {
+      padding: 8px 0;
+      font-size: 14px;
+      color: #666666;
+      border-bottom: 1px solid #f0f0f0;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      .pricing-card li {
+        color: #999999;
+        border-bottom-color: #333333;
+      }
+    }
+
+    .pricing-card li:last-child {
+      border-bottom: none;
+    }
+
+    .pricing-card .check {
+      color: #007AFF;
+      margin-right: 8px;
+      display: inline-flex;
+      vertical-align: middle;
+    }
+
+    .pricing-card .check svg {
+      width: 16px;
+      height: 16px;
+      stroke: currentColor;
+      fill: none;
+      stroke-width: 2.5;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    /* Footer */
+    footer {
+      padding: 40px 0;
+      border-top: 1px solid #e5e5e5;
+      margin-top: 80px;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      footer {
+        border-top-color: #333333;
+      }
+    }
+
+    footer p {
+      text-align: center;
+      font-size: 13px;
+      color: #666666;
+      margin-bottom: 20px;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      footer p {
+        color: #999999;
+      }
+    }
+
+    footer a {
+      color: #007AFF;
+      text-decoration: none;
+      margin: 0 16px;
+      font-size: 13px;
+    }
+
+    footer a:hover {
+      text-decoration: underline;
+    }
+
+    .footer-links {
+      text-align: center;
+      margin-bottom: 16px;
+    }
+
+    /* Responsive */
+    @media (max-width: 768px) {
+      .hero h1 {
+        font-size: 36px;
+      }
+      .hero .subtitle {
+        font-size: 20px;
+      }
+      .features h2,
+      .pricing h2 {
+        font-size: 24px;
+      }
+      .feature-grid {
+        gap: 32px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="container">
+    <h1>Vault</h1>
+  </div>
+</header>
+
+<main class="container">
+
+  <!-- Hero -->
+  <section class="hero">
+    <h1>Vault: Milestone Saver</h1>
+    <p class="subtitle">Save up, unlock every tier</p>
+    <p class="tagline">Set a goal, log your deposits, and watch five milestone tiers unlock with badges and progress. All on your device, synced to your iCloud.</p>
+    <a href="https://apps.apple.com/us/app/vault-milestone-saver/id0000000000" class="cta-button">Download on App Store</a>
+  </section>
+
+  <!-- Features -->
+  <section class="features">
+    <h2>How Vault Works</h2>
+    <div class="feature-grid">
+      <div class="feature-item">
+        <div class="feature-icon">
+          <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="12" cy="12" r="10"/>
+            <path d="M12 6v6l4 2"/>
+          </svg>
+        </div>
+        <h3>Set Your Goal</h3>
+        <p>Enter a savings target and we auto-generate five milestone tiers: 20%, 40%, 60%, 80%, and 100%.</p>
+      </div>
+
+      <div class="feature-item">
+        <div class="feature-icon">
+          <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+            <path d="M12 5v14M5 12h14"/>
+          </svg>
+        </div>
+        <h3>Log Deposits</h3>
+        <p>Manually enter each deposit with quick-add chips and date selection. See your balance grow in real time.</p>
+      </div>
+
+      <div class="feature-item">
+        <div class="feature-icon">
+          <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+            <path d="M13 10V3L4 14h7v7l9-11h-7z"/>
+          </svg>
+        </div>
+        <h3>Unlock Badges</h3>
+        <p>Watch milestones unlock with badges as you reach each tier. Track progress to the next milestone.</p>
+      </div>
+
+      <div class="feature-item">
+        <div class="feature-icon">
+          <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+            <path d="M3 12h18M12 3v18"/>
+            <circle cx="12" cy="12" r="9"/>
+          </svg>
+        </div>
+        <h3>100% On-Device</h3>
+        <p>No bank connections, no tracking. All calculations happen on your iPhone. Syncs only to your iCloud.</p>
+      </div>
+
+      <div class="feature-item">
+        <div class="feature-icon">
+          <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+            <path d="M9 11l3 3L22 4M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
+          </svg>
+        </div>
+        <h3>Easy Tracking</h3>
+        <p>View your complete deposit history. Swipe to delete if needed. See exactly how you got to each milestone.</p>
+      </div>
+
+      <div class="feature-item">
+        <div class="feature-icon">
+          <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+            <path d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm0 0V9a2 2 0 012-2h4a2 2 0 012 2v8m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2z"/>
+          </svg>
+        </div>
+        <h3>Sign in with Apple</h3>
+        <p>Secure sign-in with Apple. Your data belongs to you. No ads, no third-party SDKs, no tracking ever.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Pricing -->
+  <section class="pricing">
+    <div class="container">
+      <h2>Free and Pro</h2>
+      <div class="pricing-grid">
+        <div class="pricing-card">
+          <h3>Free</h3>
+          <p class="price">Always Free</p>
+          <ul>
+            <li><span class="check"><svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M5 13l4 4L19 7"/></svg></span> One goal</li>
+            <li><span class="check"><svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M5 13l4 4L19 7"/></svg></span> Five-tier milestones</li>
+            <li><span class="check"><svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M5 13l4 4L19 7"/></svg></span> Manual deposit logging</li>
+            <li><span class="check"><svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M5 13l4 4L19 7"/></svg></span> Progress bar & badges</li>
+            <li><span class="check"><svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M5 13l4 4L19 7"/></svg></span> Deposit history</li>
+            <li><span class="check"><svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M5 13l4 4L19 7"/></svg></span> iCloud sync</li>
+          </ul>
+        </div>
+
+        <div class="pricing-card">
+          <h3>Pro</h3>
+          <p class="price">$0.99</p>
+          <ul>
+            <li><span class="check"><svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M5 13l4 4L19 7"/></svg></span> All Free features</li>
+            <li><span class="check"><svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M5 13l4 4L19 7"/></svg></span> Unlimited goals</li>
+            <li><span class="check"><svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M5 13l4 4L19 7"/></svg></span> Custom milestone names</li>
+            <li><span class="check"><svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M5 13l4 4L19 7"/></svg></span> Unlock animations</li>
+            <li><span class="check"><svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M5 13l4 4L19 7"/></svg></span> Milestone calendar</li>
+            <li><span class="check"><svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M5 13l4 4L19 7"/></svg></span> Shareable progress card</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="container">
+    <p>Vault is a personal savings tracker built with privacy in mind.</p>
+    <div class="footer-links">
+      <a href="privacy.html">Privacy Policy</a>
+      <a href="terms.html">Terms of Use</a>
+      <a href="mailto:s0533495227@gmail.com">Contact</a>
+    </div>
+    <p>Vault: Milestone Saver is developed by Joshua Deitel.</p>
+  </div>
+</footer>
+
+</body>
+</html>
